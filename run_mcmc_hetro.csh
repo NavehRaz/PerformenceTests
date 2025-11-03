@@ -22,4 +22,4 @@ else
 fi
 
 echo "$output_path"
-python3 ~/baysian02/run_file_mcmc_hetro.py "$config_path" "$h5_path" "$LSB_JOBINDEX" > "$output_path/"${LSB_JOBID}"_"${LSB_JOBINDEX}".out"
+python3 ~/PerformanceTests/run_file_mcmc_hetro.py "$config_path" "$h5_path" "$LSB_JOBINDEX" > "$output_path/"${LSB_JOBID}"_"${LSB_JOBINDEX}".out"
