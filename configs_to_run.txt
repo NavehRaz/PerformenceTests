@@ -1,1 +1,1 @@
-mice_M, mice_F, yeast, celegance, ecoli, cats_BPH, drosophila_853
+mice_M, celegans, humans_M_combined, humans_F_combined

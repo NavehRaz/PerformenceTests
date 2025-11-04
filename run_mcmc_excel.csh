@@ -24,4 +24,4 @@ else
 fi
 
 echo "$output_path"
-python3 ~/PerformanceTests/run_file_mcmc_excel.py "$config_path" "$h5_path" "$LSB_JOBINDEX" "$config_name" "$test_idx" "$datasets_folder" > "$output_path/"${LSB_JOBID}"_"${LSB_JOBINDEX}".out"
+python3 ~/PerformenceTests/run_file_mcmc_excel.py "$config_path" "$h5_path" "$LSB_JOBINDEX" "$config_name" "$test_idx" "$datasets_folder" > "$output_path/"${LSB_JOBID}"_"${LSB_JOBINDEX}".out"

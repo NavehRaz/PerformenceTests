@@ -78,8 +78,10 @@ def main():
                     epsilon = float(cfg.get('epsilon'))
                     xc = float(cfg.get('xc'))
                     ExtH = cfg.get('ExtH',None)
-                    if ExtH is not None:
+                    if ExtH is not None and ExtH != '':
                         ExtH = float(ExtH)
+                    else:
+                        ExtH = None
                     time_step_multiplier = int(cfg.get('time_step_multiplier'))
                     # Create n_tests dataset folders 
                     for i in range(n_tests):

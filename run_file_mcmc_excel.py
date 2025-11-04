@@ -41,7 +41,7 @@ def main():
         variations = cfg.get('variations')
         prior = cfg.get('prior')
         transform = bool(cfg.get('transform'))
-        external_hazard = cfg.get('external_hazard')
+        external_hazard = cfg.get('external_hazard',None)
         data_dt = float(cfg.get('data_dt', 1))
         ndims = int(cfg.get('ndims', 4))
         hetro = bool(cfg.get('hetro', False))
@@ -50,7 +50,7 @@ def main():
         raise RuntimeError("Non-Excel config files are not supported in this script. Please provide an Excel config file.")
 
 
-    if external_hazard == "None":
+    if external_hazard is None:
         external_hazard = np.inf
     else:
         external_hazard = float(external_hazard)
@@ -61,11 +61,13 @@ def main():
     h5_file_path = os.path.join(args.folder, f"{h5_file}_{args.index}.h5")
     ds = dtds.dsFromFile(data_file, properties=['death dt'])
     ds.external_hazard = external_hazard
-    eta_seed = cfg.get('eta')
-    beta_seed = cfg.get('beta')
-    epsilon_seed = cfg.get('epsilon')
-    xc_seed = cfg.get('xc')
+    eta_seed = float(cfg.get('eta'))
+    beta_seed = float(cfg.get('beta'))
+    epsilon_seed = float(cfg.get('epsilon'))
+    xc_seed = float(cfg.get('xc'))
     exth_seed = cfg.get('ExtH',None)
+    if exth_seed is not None:
+        exth_seed = float(exth_seed)
     seed = np.array([eta_seed, beta_seed, epsilon_seed, xc_seed])
     if transform:
         seed = srmc.transform(seed)
